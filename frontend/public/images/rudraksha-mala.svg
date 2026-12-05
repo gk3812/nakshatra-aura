@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" width="600" height="480">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#251d17"/>
+      <stop offset="100%" stop-color="#0b0c10"/>
+    </radialGradient>
+    <radialGradient id="bead" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#8b5a3c"/>
+      <stop offset="55%" stop-color="#4e2c1b"/>
+      <stop offset="100%" stop-color="#221109"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7e2a4"/>
+      <stop offset="50%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#8a6820"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="480" fill="url(#bg)"/>
+  <ellipse cx="300" cy="390" rx="190" ry="38" fill="#15171d" stroke="url(#gold)" stroke-opacity="0.25"/>
+  <!-- Mala ring of Rudraksha beads -->
+  <g transform="translate(300,215)">
+    <circle cx="0" cy="0" r="125" fill="none" stroke="url(#gold)" stroke-width="2" stroke-opacity="0.4"/>
+    <circle cx="0" cy="-125" r="16" fill="url(#bead)" stroke="url(#gold)" stroke-width="1"/>
+    <circle cx="48" cy="-115" r="15" fill="url(#bead)" stroke="url(#gold)" stroke-width="0.8"/>
+    <circle cx="88" cy="-88" r="15" fill="url(#bead)" stroke="url(#gold)" stroke-width="0.8"/>
+    <circle cx="115" cy="-48" r="15" fill="url(#bead)" stroke="url(#gold)" stroke-width="0.8"/>
+    <circle cx="125" cy="0" r="15" fill="url(#bead)" stroke="url(#gold)" stroke-width="0.8"/>
+    <circle cx="115" cy="48" r="15" fill="url(#bead)" stroke="url(#gold)" stroke-width="0.8"/>
+    <circle cx="88" cy="88" r="15" fill="url(#bead)" stroke="url(#gold)" stroke-width="0.8"/>
+    <circle cx="48" cy="115" r="15" fill="url(#bead)" stroke="url(#gold)" stroke-width="0.8"/>
+    <circle cx="-48" cy="-115" r="15" fill="url(#bead)" stroke="url(#gold)" stroke-width="0.8"/>
+    <circle cx="-88" cy="-88" r="15" fill="url(#bead)" stroke="url(#gold)" stroke-width="0.8"/>
+    <circle cx="-115" cy="-48" r="15" fill="url(#bead)" stroke="url(#gold)" stroke-width="0.8"/>
+    <circle cx="-125" cy="0" r="15" fill="url(#bead)" stroke="url(#gold)" stroke-width="0.8"/>
+    <circle cx="-115" cy="48" r="15" fill="url(#bead)" stroke="url(#gold)" stroke-width="0.8"/>
+    <circle cx="-88" cy="88" r="15" fill="url(#bead)" stroke="url(#gold)" stroke-width="0.8"/>
+    <circle cx="-48" cy="115" r="15" fill="url(#bead)" stroke="url(#gold)" stroke-width="0.8"/>
+    <!-- Guru bead + gold tassel -->
+    <circle cx="0" cy="128" r="20" fill="url(#bead)" stroke="url(#gold)" stroke-width="2"/>
+    <path d="M-8,148 L8,148 L14,195 L-14,195 Z" fill="url(#gold)" opacity="0.85"/>
+    <text x="0" y="6" text-anchor="middle" fill="url(#gold)" font-family="Georgia, serif" font-size="16" letter-spacing="3">5-MUKHI SIDDHA</text>
+    <text x="0" y="28" text-anchor="middle" fill="#a8997a" font-family="Arial, sans-serif" font-size="11" letter-spacing="2">NEPALI RUDRAKSHA</text>
+  </g>
+</svg>

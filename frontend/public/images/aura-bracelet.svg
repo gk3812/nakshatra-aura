@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" width="600" height="480">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#202127"/>
+      <stop offset="100%" stop-color="#0b0c10"/>
+    </radialGradient>
+    <radialGradient id="blackStone" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#555a66"/>
+      <stop offset="45%" stop-color="#1e2026"/>
+      <stop offset="100%" stop-color="#090a0d"/>
+    </radialGradient>
+    <radialGradient id="tigerEye" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#f0c265"/>
+      <stop offset="55%" stop-color="#9b5f1c"/>
+      <stop offset="100%" stop-color="#3c2208"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7e2a4"/>
+      <stop offset="50%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#8a6820"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="480" fill="url(#bg)"/>
+  <ellipse cx="300" cy="375" rx="185" ry="34" fill="#16181e" stroke="url(#gold)" stroke-opacity="0.3"/>
+  <g transform="translate(300,225)">
+    <ellipse cx="0" cy="0" rx="135" ry="110" fill="none" stroke="url(#gold)" stroke-width="1.5" stroke-opacity="0.35"/>
+    <circle cx="0" cy="-108" r="19" fill="url(#tigerEye)" stroke="url(#gold)" stroke-width="1.5"/>
+    <circle cx="52" cy="-98" r="18" fill="url(#blackStone)"/>
+    <circle cx="96" cy="-70" r="18" fill="url(#blackStone)"/>
+    <circle cx="125" cy="-28" r="18" fill="url(#tigerEye)"/>
+    <circle cx="132" cy="20" r="18" fill="url(#blackStone)"/>
+    <circle cx="114" cy="65" r="18" fill="url(#blackStone)"/>
+    <circle cx="72" cy="96" r="18" fill="url(#tigerEye)"/>
+    <circle cx="24" cy="108" r="18" fill="url(#blackStone)"/>
+    <circle cx="-26" cy="108" r="18" fill="url(#blackStone)"/>
+    <circle cx="-74" cy="94" r="18" fill="url(#tigerEye)"/>
+    <circle cx="-114" cy="64" r="18" fill="url(#blackStone)"/>
+    <circle cx="-132" cy="18" r="18" fill="url(#blackStone)"/>
+    <circle cx="-124" cy="-30" r="18" fill="url(#tigerEye)"/>
+    <circle cx="-94" cy="-72" r="18" fill="url(#blackStone)"/>
+    <circle cx="-50" cy="-98" r="18" fill="url(#blackStone)"/>
+    <text x="0" y="-4" text-anchor="middle" fill="url(#gold)" font-family="Georgia, serif" font-size="15" letter-spacing="2.5">AURA SHIELD</text>
+    <text x="0" y="18" text-anchor="middle" fill="#a89b82" font-family="Arial, sans-serif" font-size="10" letter-spacing="1.6">BLACK TOURMALINE &amp; TIGER EYE</text>
+  </g>
+</svg>
