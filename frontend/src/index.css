@@ -347,7 +347,11 @@ button, input, select, textarea {
   display: none;
 }
 
-@media (max-width: 1024px) {
+img, svg {
+  max-width: 100%;
+}
+
+@media (max-width: 1180px) {
   .na-nav-links {
     display: none;
   }
@@ -367,6 +371,28 @@ button, input, select, textarea {
     grid-template-columns: 1fr;
   }
   .na-container {
-    padding: 0 16px;
+    padding: 0 14px;
+  }
+  .na-nav-inner {
+    height: 64px;
+    gap: 8px;
+  }
+  .aura-card, .aura-card-glow {
+    padding: 16px !important;
+  }
+  .na-modal-backdrop {
+    align-items: flex-start;
+    overflow-y: auto;
+    padding: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 14px;
+  }
+  .btn-gold, .btn-outline-gold {
+    padding: 10px 14px;
+    font-size: 0.74rem;
   }
 }

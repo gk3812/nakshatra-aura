@@ -11,6 +11,61 @@ const SUGGESTED_PROMPTS = [
   'Give me my daily astrology prediction & lucky guidance.'
 ];
 
+function renderInlineFormatting(text) {
+  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|_[^_]+_)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return (
+        <strong key={idx} style={{ color: '#F3DE9F', fontWeight: 700 }}>
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if ((part.startsWith('*') && part.endsWith('*')) || (part.startsWith('_') && part.endsWith('_'))) {
+      return (
+        <em key={idx} style={{ color: '#B9B2A4' }}>
+          {part.slice(1, -1)}
+        </em>
+      );
+    }
+    return part;
+  });
+}
+
+function FormattedAstroReply({ text }) {
+  const lines = String(text || '').split('\n');
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+      {lines.map((rawLine, idx) => {
+        const line = rawLine.trim();
+        if (!line) return <div key={idx} style={{ height: 4 }} />;
+        if (/^#{1,3}\s+/.test(line)) {
+          const clean = line.replace(/^#{1,3}\s+/, '');
+          return (
+            <div
+              key={idx}
+              className="font-display text-gold-light"
+              style={{ fontSize: '0.98rem', letterSpacing: '0.05em', marginTop: 4 }}
+            >
+              {renderInlineFormatting(clean)}
+            </div>
+          );
+        }
+        if (/^[-*•]\s+/.test(line)) {
+          const clean = line.replace(/^[-*•]\s+/, '');
+          return (
+            <div key={idx} style={{ display: 'flex', gap: 8, paddingLeft: 4 }}>
+              <span style={{ color: '#D4AF37', fontWeight: 700 }}>•</span>
+              <span>{renderInlineFormatting(clean)}</span>
+            </div>
+          );
+        }
+        return <div key={idx}>{renderInlineFormatting(line)}</div>;
+      })}
+    </div>
+  );
+}
+
 export default function ChatPage() {
   const navigate = useNavigate();
   const { user, refreshCart } = useAuth();
@@ -283,11 +338,10 @@ export default function ChatPage() {
                       border: isUser ? '1px solid rgba(212,175,55,0.45)' : '1px solid rgba(255,255,255,0.08)',
                       color: '#F5F0E6',
                       fontSize: '0.92rem',
-                      lineHeight: 1.65,
-                      whiteSpace: 'pre-wrap'
+                      lineHeight: 1.65
                     }}
                   >
-                    {m.message}
+                    {isUser ? m.message : <FormattedAstroReply text={m.message} />}
                   </div>
 
                   {!isUser && recIds.length > 0 && (

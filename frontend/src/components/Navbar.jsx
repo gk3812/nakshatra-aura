@@ -1,22 +1,35 @@
-import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { ShoppingBag, User, Sparkles, ShieldCheck, Menu, X, LogOut, Bell } from 'lucide-react';
+import React, { useState, useRef, useEffect } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { ShoppingBag, User, Sparkles, ShieldCheck, Menu, X, LogOut, Bell, ChevronDown } from 'lucide-react';
 import { NakshatraLogo } from './CelestialOrnaments.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 
 export default function Navbar() {
   const { user, cartCount, profileData, logout } = useAuth();
   const location = useLocation();
+  const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const profileMenuRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (profileMenuRef.current && !profileMenuRef.current.contains(e.target)) {
+        setProfileMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   const unreadCount = (profileData?.notifications || []).filter((n) => !n.is_read).length;
 
   const navItems = [
-    { label: 'AURA & KUNDLI ANALYSIS', to: '/' },
-    { label: 'CELESTIAL SHOP', to: '/shop' },
+    { label: 'KUNDLI ANALYSIS', to: '/' },
+    { label: 'SHOP', to: '/shop' },
     { label: 'AI ASTROLOGER', to: '/chat' },
-    { label: 'PLANS & RITUALS', to: '/plans' },
-    { label: 'REFERRAL WALLET', to: '/dashboard?tab=referral' }
+    { label: 'PLANS', to: '/plans' },
+    { label: 'WALLET', to: '/dashboard?tab=referral' }
   ];
 
   return (
@@ -107,25 +120,62 @@ export default function Navbar() {
                     <ShieldCheck size={14} /> ADMIN
                   </Link>
                 )}
-                <Link to="/dashboard" className="btn-outline-gold" style={{ padding: '8px 13px', fontSize: '0.74rem' }}>
-                  <User size={14} /> {user.full_name.split(' ')[0]}
-                </Link>
-                <button
-                  onClick={logout}
-                  className="btn-ghost"
-                  style={{ padding: '8px 10px' }}
-                  title="Sign out"
-                >
-                  <LogOut size={15} />
-                </button>
+                <div ref={profileMenuRef} style={{ position: 'relative' }}>
+                  <button
+                    type="button"
+                    onClick={() => setProfileMenuOpen((v) => !v)}
+                    className="btn-outline-gold"
+                    style={{ padding: '8px 13px', fontSize: '0.74rem' }}
+                  >
+                    <User size={14} /> {user.full_name.split(' ')[0]} <ChevronDown size={13} />
+                  </button>
+
+                  {profileMenuOpen && (
+                    <div
+                      className="aura-card-glow"
+                      style={{
+                        position: 'absolute',
+                        top: 'calc(100% + 8px)',
+                        right: 0,
+                        minWidth: 195,
+                        padding: 8,
+                        zIndex: 80,
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 4
+                      }}
+                    >
+                      <Link
+                        to="/dashboard"
+                        onClick={() => setProfileMenuOpen(false)}
+                        className="btn-ghost"
+                        style={{ justifyContent: 'flex-start', width: '100%', fontSize: '0.78rem' }}
+                      >
+                        <User size={14} className="text-gold" /> Profile &amp; Dashboard
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setProfileMenuOpen(false);
+                          logout();
+                          navigate('/auth');
+                        }}
+                        className="btn-ghost"
+                        style={{ justifyContent: 'flex-start', width: '100%', fontSize: '0.78rem', color: '#f39588' }}
+                      >
+                        <LogOut size={14} /> Sign Out
+                      </button>
+                    </div>
+                  )}
+                </div>
               </>
             ) : (
               <>
-                <Link to="/auth" className="btn-ghost" style={{ fontSize: '0.76rem' }}>
+                <Link to="/auth" className="btn-ghost" style={{ fontSize: '0.73rem', whiteSpace: 'nowrap', padding: '8px 10px' }}>
                   SIGN IN
                 </Link>
-                <Link to="/chat" className="btn-outline-gold" style={{ padding: '9px 15px', fontSize: '0.74rem' }}>
-                  <Sparkles size={14} /> BOOK A CONSULTATION
+                <Link to="/chat" className="btn-outline-gold" style={{ padding: '6px 10px', fontSize: '0.66rem', whiteSpace: 'nowrap' }}>
+                  <Sparkles size={12} /> BOOK CONSULTATION
                 </Link>
               </>
             )}

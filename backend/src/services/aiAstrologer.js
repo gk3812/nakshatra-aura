@@ -81,20 +81,20 @@ function buildBuiltInAstrologyResponse({ question, topic, kundli, history, recom
 
   let guidance = '';
   if (topic === 'career') {
-    guidance = `• **Career & Business Alignment:** Saturn in House ${saturn?.house || 6} (${saturn?.sign || 'Pisces'}) rewards disciplined systems and discreet planning. With Rahu positioned in House ${rahu?.house || 8}, avoid sharing unfinished business moves with colleagues to prevent subtle workplace envy or Nazar.\n• **Actionable Timing:** Focus on structured negotiations on Thursdays and Saturdays; keep your workspace energetically grounded.`;
+    guidance = `1. **Lagna & Planetary Foundation:** With ${asc} rising, your natural approach to work blends analytical precision with long-term vision. Saturn in House ${saturn?.house || 6} (${saturn?.sign || 'Pisces'}) governs your work ethic, discipline, and resilience—rewarding steady, methodical execution over shortcuts.\n\n2. **Karmic & Energetic Influences (Rahu/Ketu):** Rahu positioned in House ${rahu?.house || 8} can bring sudden shifts, intense ambition, or subtle workplace envy (Nazar) when plans are shared prematurely. Keep strategic moves, salary negotiations, and new ventures private until they are finalized.\n\n3. **Growth Windows & Practical Guidance:** Thursdays and Saturdays are especially supportive for structured planning, skill-building, and important meetings. Ground your workspace energy daily and avoid impulsive job or business changes during late-night hours.\n\n4. **Spiritual & Aura Alignment:** Maintain clear boundaries with competitive colleagues and practice 10 minutes of evening breathwork to clear mental fatigue.`;
   } else if (topic === 'marriage') {
-    guidance = `• **Marriage & Relationships:** Venus in House ${venus?.house || 9} (${venus?.sign || 'Gemini'}) and Jupiter in House ${jupiter?.house || 3} indicate heartfelt compatibility when communication stays transparent. If emotional misunderstandings surface, they stem from Moon sensitivity in House ${planets.find((p) => p.key === 'Mo')?.house || 12}.\n• **Actionable Guidance:** Practice calm evening reflection together and avoid heated decisions during late-night hours.`;
+    guidance = `1. **Relationship & Venus/Jupiter Alignment:** Venus in House ${venus?.house || 9} (${venus?.sign || 'Gemini'}) and Jupiter in House ${jupiter?.house || 3} shape how you give and receive affection. Your chart favors deep intellectual and spiritual compatibility where both partners feel heard and respected.\n\n2. **Emotional Sensitivity & House ${planets.find((p) => p.key === 'Mo')?.house || 12} Moon:** Because your Moon rests in House ${planets.find((p) => p.key === 'Mo')?.house || 12} (${moon}), unspoken emotions or external stress can sometimes create distance or overthinking. Transparent, calm dialogue dissolves most misunderstandings before they grow.\n\n3. **Harmony & Timing Guidance:** Prioritize quality evening time free from work distractions, and avoid making major relationship decisions when fatigued. Fridays and Mondays carry gentle, restorative energy for heartfelt conversations.\n\n4. **Spiritual & Aura Alignment:** Keeping your shared living space energetically clean helps protect your bond from outside negativity.`;
   } else if (topic === 'finance') {
-    guidance = `• **Financial Astrology:** Your chart shows wealth flow strengthening through steady, skill-backed ventures rather than speculative risks. Rahu in House ${rahu?.house || 8} can trigger unexpected expenses if financial boundaries are loose.\n• **Actionable Guidance:** Audit recurring outflows this week and energize your north-east study or desk space.`;
+    guidance = `1. **Wealth & Resource Pattern:** Your ${asc} Lagna builds lasting prosperity through skill-backed ventures, disciplined saving, and steady compounding rather than speculative risks. Jupiter in House ${jupiter?.house || 3} supports income through communication, consulting, and calculated enterprise.\n\n2. **Leakage & Rahu House ${rahu?.house || 8} Caution:** Rahu in House ${rahu?.house || 8} can trigger unexpected expenses, impulsive lending, or hidden financial drains if budgets are loose. Review contracts, subscriptions, and shared finances carefully.\n\n3. **Prosperity Habits & Timing:** Dedicate Fridays to reviewing investments and organizing your north-east desk or study area. Avoid lending large sums without written clarity.\n\n4. **Spiritual & Aura Alignment:** Expressing gratitude before financial transactions and keeping your workspace clutter-free strengthens Venus-Mercury abundance pathways.`;
   } else if (topic === 'daily') {
     const dp = kundli?.daily_prediction_json
       ? (typeof kundli.daily_prediction_json === 'string'
           ? JSON.parse(kundli.daily_prediction_json)
           : kundli.daily_prediction_json)
       : {};
-    guidance = `• **Daily Transit Outlook:** ${dp.overall || 'Keep your morning centered and avoid impulsive commitments.'}\n• **Career:** ${dp.career || 'Steady progress with careful review.'}\n• **Finance:** ${dp.finance || 'Protect liquid resources today.'}\n• **Lucky Color & Number:** ${dp.luckyColor || 'Antique Gold'} • ${dp.luckyNumber || 7}`;
+    guidance = `1. **Overall Cosmic Theme:** ${dp.overall || 'Keep your morning centered and avoid impulsive commitments.'}\n\n2. **Career & Work:** ${dp.career || 'Steady progress with careful review.'}\n\n3. **Love & Relationships:** ${dp.love || 'Gentle communication restores emotional warmth.'}\n\n4. **Finance & Resources:** ${dp.finance || 'Protect liquid resources today.'}\n\n5. **Auspicious Cues:** Lucky Color: **${dp.luckyColor || 'Antique Gold'}** • Lucky Number: **${dp.luckyNumber || 7}**`;
   } else {
-    guidance = `• **Energetic & Planetary Synthesis:** ${kundli?.personal_diagnosis || 'Your chart reveals heightened sensitivity around the 8th and 12th houses, making regular aura cleansing highly beneficial.'}\n• **Guidance for "${question.slice(0, 90)}":** Align decisions with your ${nak} Nakshatra intuition, shield your personal plans from envious circles, and maintain an evening grounding ritual.`;
+    guidance = `1. **Kundli & Aura Synthesis:** ${kundli?.personal_diagnosis || 'Your chart reveals heightened sensitivity around the 8th and 12th houses, making regular aura cleansing highly beneficial.'}\n\n2. **Deeper Insights on "${question.slice(0, 90)}":** With ${asc} Lagna and Moon in ${moon} (${nak} Nakshatra, Pada ${pada}), your intuition is naturally sharp, yet your auric field can absorb stress from crowded or competitive environments.\n\n3. **Practical & Spiritual Path Forward:** Protect your unfinished plans from envious circles, structure your daily routine around calm morning intention, and wind down with an evening grounding ritual to restore mental clarity.`;
   }
 
   const remedyLine = recommendedProducts.length
@@ -110,9 +110,9 @@ export async function generateAstrologyChatReply({ user, kundli, sessionHistory,
   const topic = detectTopic(question);
   const recommendedProducts = await findRecommendedProducts(topic, kundli);
 
-  // Check if OpenAI API key is configured
-  const openAiKey = process.env.OPENAI_API_KEY;
-  if (openAiKey && openAiKey.trim().length > 10) {
+  // Check if Google Gemini API key is configured
+  const geminiKey = process.env.GEMINI_API_KEY;
+  if (geminiKey && geminiKey.trim().length > 10) {
     try {
       const settingsRows = await query(
         'SELECT setting_value_json FROM system_settings WHERE setting_key = ?',
@@ -132,34 +132,43 @@ export async function generateAstrologyChatReply({ user, kundli, sessionHistory,
         .map((p) => `${p.name} (₹${p.price}): ${p.short_tagline}`)
         .join('; ');
 
-      const messages = [
-        {
-          role: 'system',
-          content: `${aiConfig.system_prompt || 'You are Acharya Veda, a Vedic Astrologer.'}\nKundli Context: ${kundliContext}\nRelevant Store Remedies: ${recContext}\nInclude a short disclaimer that guidance is informational.`
-        },
+      const model = aiConfig.model && !aiConfig.model.startsWith('gpt-')
+        ? aiConfig.model
+        : process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+
+      const contents = [
         ...sessionHistory.slice(-6).map((m) => ({
-          role: m.sender === 'user' ? 'user' : 'assistant',
-          content: m.message
+          role: m.sender === 'user' ? 'user' : 'model',
+          parts: [{ text: m.message }]
         })),
-        { role: 'user', content: question }
+        { role: 'user', parts: [{ text: question }] }
       ];
 
-      const resp = await fetch('https://api.openai.com/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${openAiKey}`
-        },
-        body: JSON.stringify({
-          model: aiConfig.model || process.env.OPENAI_MODEL || 'gpt-4o-mini',
-          temperature: Number(aiConfig.temperature ?? 0.7),
-          messages
-        })
-      });
+      const resp = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(geminiKey.trim())}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: {
+              parts: [
+                {
+                  text: `${aiConfig.system_prompt || 'You are Acharya Veda, the senior Vedic Astrologer & Aura Specialist at Nakshatra Aura.'}\nProvide a broad, thorough, well-structured, multi-section Vedic reading (Lagna & Moon Rashi synthesis, planetary house & Nakshatra influences, practical & spiritual action steps, and tailored remedy guidance) rather than a brief summary.\nKundli Context: ${kundliContext}\nRelevant Store Remedies: ${recContext}\nInclude a short disclaimer that guidance is informational.`
+                }
+              ]
+            },
+            contents,
+            generationConfig: {
+              temperature: Number(aiConfig.temperature ?? 0.7),
+              maxOutputTokens: 2048
+            }
+          })
+        }
+      );
 
       if (resp.ok) {
         const data = await resp.json();
-        const text = data.choices?.[0]?.message?.content;
+        const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
         if (text) {
           return { reply: text, topic, recommendedProducts };
         }

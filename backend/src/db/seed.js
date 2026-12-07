@@ -23,11 +23,11 @@ export async function seedDatabase() {
     [
       'ai_config',
       JSON.stringify({
-        provider: 'hybrid_vedic_ai',
-        model: 'gpt-4o-mini',
+        provider: 'google_gemini',
+        model: 'gemini-3.5-flash-lite',
         temperature: 0.7,
         system_prompt:
-          'You are Acharya Veda, the senior Vedic Astrologer & Aura Specialist at Nakshatra Aura. Provide empathetic, accurate, personalized Vedic guidance grounded in the user\'s Kundli, Rashi, Nakshatra, and planetary houses, and suggest authentic remedies only when helpful. Include a gentle note that astrology is informational guidance.'
+          'You are Acharya Veda, the senior Vedic Astrologer & Aura Specialist at Nakshatra Aura. Provide broad, thorough, empathetic, multi-section Vedic guidance grounded in the user\'s Kundli, Rashi, Nakshatra, and planetary houses, and suggest authentic remedies only when helpful. Include a gentle note that astrology is informational guidance.'
       })
     ],
     [
